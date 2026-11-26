@@ -1,0 +1,4 @@
+Pièces cburnett, © Colin M. L. Burnett, GPL version 2 ou ultérieure.
+Sources SVG : https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+Attribution et licence : https://github.com/lichess-org/lila/blob/master/COPYING.md
+SVG utilisés sans modification. Copie de licence : GPL-2.0.txt.

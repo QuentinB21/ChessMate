@@ -1,0 +1,17 @@
+$ErrorActionPreference = 'Stop'
+$destination = Join-Path $PSScriptRoot '../assets/nnue'
+New-Item -ItemType Directory -Force $destination | Out-Null
+$nets = @{
+ 'nn-c288c895ea92.nnue' = 'c288c895ea924429ea9092e3f36b2b3c1f00f2a3a4c759ff7e57e79e3b43e4a7'
+ 'nn-37f18f62d772.nnue' = '37f18f62d772f3107e1d6aaca3898c130c3c86f2ab63e6555fbbca20635a899d'
+}
+foreach ($name in $nets.Keys) {
+  $target = Join-Path $destination $name
+  if (!(Test-Path -LiteralPath $target)) {
+    Invoke-WebRequest "https://tests.stockfishchess.org/api/nn/$name" -OutFile $target
+  }
+  if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $nets[$name]) {
+    throw "Empreinte NNUE invalide : $name"
+  }
+  Write-Host "OK $name"
+}
